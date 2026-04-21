@@ -1,0 +1,113 @@
+.sidebar {
+  width: 260px;
+  background: #1f2937;
+  color: white;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex-shrink: 0;
+  z-index: 10;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+}
+
+.logoWrapper {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem;
+  text-decoration: none;
+}
+
+.logoImageBox {
+  background: white;
+  padding: 0.4rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-weight: 700;
+  color: white;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.logoTextBlue {
+  color: #3b82f6;
+}
+
+.logoHighlight {
+  color: #ff4d28;
+}
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  color: #9ca3af;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.menuItem:hover {
+  background: rgba(255,255,255,0.08);
+  color: #e5e7eb;
+}
+
+.active {
+  background: #ff4d28;
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 77, 40, 0.25);
+}
+
+.active:hover {
+  background: #e84420;
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .menuList {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .menuItem {
+    padding: 0.6rem 0.85rem;
+    font-size: 0.82rem;
+  }
+}

@@ -1,0 +1,223 @@
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: rgba(15, 23, 42, 0.10);
+  --accent: #ff4d28;
+  --accent-soft: rgba(255, 77, 40, 0.15);
+  --cert-red: #F04422;
+  --cert-blue: #3B82F6;
+  --cert-green: #228B22;
+}
+
+.pageWrapper {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.mainContent {
+  flex: 1;
+  padding: 2.5rem;
+  overflow-y: auto;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--text);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.pageSubtitle {
+  color: var(--muted);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.searchBox input {
+  width: 260px;
+  padding: 0.85rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  outline: none;
+  font-size: 0.9rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.searchBox input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 77, 40, 0.1);
+}
+
+.statsRow {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.statCard {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  min-width: 180px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+}
+
+.statLabel {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.statValue {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.textRed { color: var(--cert-red); }
+.textGreen { color: var(--cert-green); }
+
+.certificatesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.certCard {
+  background: var(--surface);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.certCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
+}
+
+.certTop {
+  padding: 2rem 1.5rem;
+  color: white;
+  height: 130px;
+}
+
+.cardRed { background: linear-gradient(135deg, #F04422, #ff7a57); }
+.cardBlue { background: linear-gradient(135deg, #3B82F6, #60a5fa); }
+.cardGreen { background: linear-gradient(135deg, #228B22, #4ade80); }
+
+.certTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+}
+
+.certInstitution {
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.certBottom {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  background-color: var(--surface);
+}
+
+.certInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.certDateLabel {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0 0 0.25rem 0;
+}
+
+.certDate {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 0.75rem 0;
+}
+
+.certBadge {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  width: fit-content;
+  text-transform: uppercase;
+}
+
+.btnDownload {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btnDownload:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 77, 40, 0.3);
+}
+
+@media (max-width: 980px) {
+  .pageWrapper {
+    flex-direction: column;
+  }
+
+  .mainContent {
+    padding: 1.5rem;
+  }
+  
+  .statsRow {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 720px) {
+  .pageHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchBox input {
+    width: 100%;
+  }
+}
