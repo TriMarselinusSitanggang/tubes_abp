@@ -1,0 +1,363 @@
+:root {
+  --primary-orange: #FF4500;
+  --main-bg: #f7f6f3;
+  --text-gray: #6b7280;
+  --text-dark: #1f2937;
+  --white: #ffffff;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--main-bg);
+}
+
+.main-content {
+  flex: 1;
+  padding: 2.5rem;
+  overflow-y: auto;
+}
+
+/* ===== Breadcrumb ===== */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.88rem;
+}
+
+.breadcrumb a {
+  color: var(--text-gray);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+  color: var(--primary-orange);
+}
+
+.breadcrumb span {
+  color: var(--text-gray);
+}
+
+.breadcrumbCurrent {
+  color: var(--text-dark) !important;
+  font-weight: 600;
+}
+
+/* ===== Hero Header ===== */
+.heroHeader {
+  border-radius: 24px;
+  padding: 2.5rem;
+  color: var(--white);
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.heroOrange { background: linear-gradient(135deg, #FF4500, #ff7a57, #ffaa85); }
+.heroBlue { background: linear-gradient(135deg, #2563eb, #3b82f6, #60a5fa); }
+.heroGreen { background: linear-gradient(135deg, #16a34a, #22c55e, #4ade80); }
+
+.heroHeader::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+
+.heroHeader::after {
+  content: '';
+  position: absolute;
+  bottom: -40%;
+  left: 10%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.heroTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+
+.heroInfo {
+  flex: 1;
+}
+
+.heroIcon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.heroTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+}
+
+.heroDesc {
+  font-size: 1rem;
+  opacity: 0.9;
+  max-width: 540px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.heroStatsRow {
+  display: flex;
+  gap: 1rem;
+  align-self: flex-end;
+}
+
+.heroStatBox {
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 85px;
+}
+
+.heroStatNum {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.heroStatLabel {
+  font-size: 0.7rem;
+  opacity: 0.85;
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+
+/* ===== Content Grid ===== */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+}
+
+/* ===== Materi List ===== */
+.materiList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.materiCard {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 1.5rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.materiCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+}
+
+.materiNumber {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  flex-shrink: 0;
+  color: var(--white);
+}
+
+.numOrange { background: linear-gradient(135deg, #FF4500, #ff7a57); }
+.numBlue { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+.numGreen { background: linear-gradient(135deg, #22c55e, #4ade80); }
+
+.materiContent {
+  flex: 1;
+}
+
+.materiTitle {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.materiSub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-gray);
+  line-height: 1.5;
+}
+
+.materiMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.materiDuration {
+  font-size: 0.78rem;
+  color: var(--text-gray);
+  font-weight: 600;
+  background: #f3f4f6;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.materiBtn {
+  padding: 0.55rem 1.25rem;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--white);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.materiBtn:hover {
+  transform: translateY(-1px);
+}
+
+.btnOrange { background: linear-gradient(135deg, #FF4500, #ff7a57); }
+.btnBlue { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+.btnGreen { background: linear-gradient(135deg, #22c55e, #4ade80); }
+
+/* ===== Sidebar Panel ===== */
+.sidePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.infoCard {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 1.5rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+}
+
+.infoCardTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 1rem;
+}
+
+.progressItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.progressLabel {
+  font-size: 0.82rem;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.progressValue {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.progressValueOrange { color: #FF4500; }
+.progressValueBlue { color: #3b82f6; }
+.progressValueGreen { color: #22c55e; }
+
+.progressBar {
+  height: 6px;
+  background: #f3f4f6;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.fillOrange { background: linear-gradient(90deg, #FF4500, #ff7a57); }
+.fillBlue { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+.fillGreen { background: linear-gradient(90deg, #22c55e, #4ade80); }
+
+.tipsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tipsList li {
+  font-size: 0.84rem;
+  color: var(--text-gray);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  line-height: 1.5;
+}
+
+.tipsList li:last-child {
+  border-bottom: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroStatsRow {
+    flex-wrap: wrap;
+  }
+
+  .heroTop {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .main-content {
+    padding: 1.5rem;
+  }
+
+  .materiCard {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .materiMeta {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

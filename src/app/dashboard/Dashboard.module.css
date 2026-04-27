@@ -4,7 +4,7 @@
   --sidebar-accent: #ff4d28;
   --main-bg: #f7f6f3;
   --card-bg: #ffffff;
-  --card-border: rgba(0,0,0,0.08);
+  --card-border: rgba(0, 0, 0, 0.08);
   --text-dark: #202124;
   --text-muted: #6d6d7a;
   --success: #19a974;
@@ -34,7 +34,7 @@
   padding: 0.85rem 1.25rem;
   background: white;
   border-radius: 16px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
 }
 
 .searchContainer {
@@ -147,7 +147,7 @@
   flex: 1;
   min-width: 140px;
   max-width: 200px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -157,7 +157,7 @@
 
 .cardStat:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 }
 
 .cardOrange {
@@ -165,11 +165,16 @@
   color: white;
 }
 
-.cardOrange h3, .cardOrange p, .cardOrange span {
+.cardOrange h3,
+.cardOrange p,
+.cardOrange span {
   color: white !important;
 }
 
-.statBadge, .statBadgeSuccess, .statBadgeInfo, .statBadgeWarning {
+.statBadge,
+.statBadgeSuccess,
+.statBadgeInfo,
+.statBadgeWarning {
   position: absolute !important;
   top: 0.6rem !important;
   right: 0.6rem !important;
@@ -178,16 +183,27 @@
   border-radius: 999px !important;
   font-size: 0.6rem !important;
   font-weight: 600 !important;
-  background: rgba(255,255,255,0.25);
+  background: rgba(255, 255, 255, 0.25);
   letter-spacing: 0.03em;
   white-space: nowrap;
   line-height: 1.4 !important;
   z-index: 2;
 }
 
-.statBadgeSuccess { background: #dcfce7 !important; color: #16a34a !important; }
-.statBadgeInfo { background: #dbeafe !important; color: #2563eb !important; }
-.statBadgeWarning { background: #fef9c3 !important; color: #ca8a04 !important; }
+.statBadgeSuccess {
+  background: #dcfce7 !important;
+  color: #16a34a !important;
+}
+
+.statBadgeInfo {
+  background: #dbeafe !important;
+  color: #2563eb !important;
+}
+
+.statBadgeWarning {
+  background: #fef9c3 !important;
+  color: #ca8a04 !important;
+}
 
 .cardStat h3 {
   margin: 0;
@@ -212,7 +228,7 @@
   color: var(--text-muted);
 }
 
-.cardStat > span {
+.cardStat>span {
   font-size: 0.68rem;
   color: var(--text-muted);
   line-height: 1.3;
@@ -274,7 +290,7 @@
 
 .classCard:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
 }
 
 .classTitle {
@@ -294,7 +310,7 @@
   display: inline-flex;
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  background: rgba(255,77,40,0.12);
+  background: rgba(255, 77, 40, 0.12);
   color: var(--warning);
   font-weight: 700;
   font-size: 0.78rem;
@@ -410,12 +426,12 @@
 }
 
 .timelineTag {
-  background: rgba(255,77,40,0.12);
+  background: rgba(255, 77, 40, 0.12);
   color: var(--warning);
 }
 
 .timelineTagSecondary {
-  background: rgba(79,123,255,0.12);
+  background: rgba(79, 123, 255, 0.12);
   color: var(--info);
 }
 
@@ -445,7 +461,7 @@
 
 .announcementCard p {
   margin: 0;
-  color: rgba(255,255,255,0.9);
+  color: rgba(255, 255, 255, 0.9);
   line-height: 1.6;
 }
 
@@ -472,7 +488,7 @@
 
 .detailButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
 }
 
 @media (max-width: 1200px) {

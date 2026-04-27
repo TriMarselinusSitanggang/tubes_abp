@@ -12,12 +12,6 @@ const activeClasses = [
   { title: 'Skill/Karier Jepang', desc: 'Persiapan kerja dan budaya perusahaan Jepang.' },
 ];
 
-const progressList = [
-  { label: 'Bahasa Jepang', barClass: 'progressBarFill' },
-  { label: 'Skill Kerja', barClass: 'progressBarFillBlue' },
-  { label: 'Persiapan Ujian JLPT', barClass: 'progressBarFillGreen' },
-];
-
 const events = [
   { tag: 'Pelatihan', tagClass: 'timelineTag', date: 'Senin, 18 Apr', desc: 'Diskusi materi JLPT dan latihan tanya jawab.' },
   { tag: 'Webinar', tagClass: 'timelineTagSecondary', date: 'Rabu, 20 Apr', desc: 'Sesi persiapan interview kerja di Jepang.' },
@@ -29,10 +23,6 @@ export default function DashboardPage() {
 
   const filteredClasses = activeClasses.filter(c =>
     c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)
-  );
-
-  const filteredProgress = progressList.filter(p =>
-    p.label.toLowerCase().includes(q)
   );
 
   const filteredEvents = events.filter(e =>
@@ -71,19 +61,13 @@ export default function DashboardPage() {
               Selamat Datang, <UserNameDisplay fallback="Peserta" />! 👋
             </h1>
           </div>
-          
+
           <section className={styles.cardsSection}>
-            <div className={`${styles.cardStat} ${styles.cardOrange}`}> 
+            <div className={`${styles.cardStat} ${styles.cardOrange}`}>
               <span className={styles.statBadge}>Level</span>
               <h3>Level Bahasa Jepang</h3>
               <p>N5</p>
               <span>2 level lagi menuju N3</span>
-            </div>
-            <div className={styles.cardStat}>
-              <span className={styles.statBadgeSuccess}>Progress</span>
-              <h3>Progress Belajar</h3>
-              <p>78%</p>
-              <div className={styles.progressBarBackgroundSmall}><div className={styles.progressBarFillSmall} style={{width: '78%'}}></div></div>
             </div>
             <div className={styles.cardStat}>
               <span className={styles.statBadgeInfo}>Aktif</span>
@@ -93,7 +77,7 @@ export default function DashboardPage() {
             </div>
             <div className={styles.cardStat}>
               <span className={styles.statBadgeWarning}>Mendatang</span>
-              <h3>Jadwal Ujian</h3>
+              <h3>Jadwal Wawancara</h3>
               <p>12 Apr 2026</p>
               <span>153 hari lagi</span>
             </div>
@@ -122,25 +106,6 @@ export default function DashboardPage() {
         </section>
 
         <section className={styles.progressSection}>
-          <div className={styles.progressCard}>
-            <div className={styles.cardHeader}>
-              <h3>Progress Belajar</h3>
-              <span>Perkembangan minggu ini</span>
-            </div>
-            <div className={styles.progressList}>
-              {filteredProgress.map((item) => (
-                <div key={item.label} className={styles.progressItem}>
-                  <span>{item.label}</span>
-                  <div className={styles.progressBarBackground}>
-                    <div className={styles[item.barClass]} />
-                  </div>
-                </div>
-              ))}
-              {filteredProgress.length === 0 && (
-                <p style={{ color: '#6d6d7a', textAlign: 'center', padding: '1rem' }}>Tidak ditemukan</p>
-              )}
-            </div>
-          </div>
 
           <div className={styles.eventCard}>
             <div className={styles.cardHeader}>

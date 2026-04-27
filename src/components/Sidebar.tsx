@@ -9,9 +9,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   const menuItems = [
-    { name: 'Menu Utama', href: '/' },
     { name: 'Dashboard', href: '/dashboard' },
-    { name: 'Kelas Saya', href: '/kelas-saya' },
     { name: 'Materi Belajar', href: '/materi' },
     { name: 'Lowongan Kerja', href: '/lowongan-kerja' },
     { name: 'Progress Belajar', href: '/progress-belajar' },

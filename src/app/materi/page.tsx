@@ -5,24 +5,51 @@ import Link from 'next/link';
 import styles from './Materi.module.css';
 import Sidebar from '@/components/Sidebar';
 
-const materiData = [
-  { id: 1, title: 'Bahasa Jepang Dasar', sub: 'Hiragana & Katakana', badge: 'N5', badgeClass: 'n5', progress: 60, color: 'orange', link: '/kelas-saya/1' },
-  { id: 2, title: 'Percakapan Sehari-hari', sub: 'Latihan komunikasi', badge: 'Speaking', badgeClass: 'speaking', progress: 45, color: 'blue', link: '/kelas-saya/2' },
-  { id: 3, title: 'Skill Kerja Jepang', sub: 'Etika & budaya kerja', badge: 'Skill', badgeClass: 'skill', progress: 30, color: 'green', link: '/kelas-saya/3' },
+const materiCategories = [
+  {
+    id: 1,
+    icon: '📄',
+    title: 'Materi PDF',
+    description: 'Pelajari bahasa Jepang melalui modul teks dan dokumen PDF yang terstruktur. Cocok untuk belajar mandiri dengan materi yang bisa diunduh.',
+    topics: ['Hiragana & Katakana', 'Tata Bahasa N5', 'Kanji Dasar', 'Kosakata Harian'],
+    totalMateri: 24,
+    color: 'orange',
+    gradient: 'gradientOrange',
+    href: '/materi/pdf',
+  },
+  {
+    id: 2,
+    icon: '🎙️',
+    title: 'Materi Percakapan Lisan',
+    description: 'Latih kemampuan berbicara dan mendengar bahasa Jepang melalui dialog percakapan sehari-hari dan situasi nyata.',
+    topics: ['Salam & Perkenalan', 'Percakapan di Toko', 'Dialog Kantor', 'Ungkapan Sopan'],
+    totalMateri: 18,
+    color: 'blue',
+    gradient: 'gradientBlue',
+    href: '/materi/percakapan',
+  },
+  {
+    id: 3,
+    icon: '💼',
+    title: 'Materi Wawancara',
+    description: 'Persiapkan diri untuk wawancara kerja di Jepang. Pelajari etika, pertanyaan umum, dan cara menjawab dengan percaya diri.',
+    topics: ['Perkenalan Diri (自己紹介)', 'Pertanyaan Umum Interview', 'Etika & Budaya Kerja', 'Simulasi Wawancara'],
+    totalMateri: 12,
+    color: 'green',
+    gradient: 'gradientGreen',
+    href: '/materi/wawancara',
+  },
 ];
-
-const filters = ['Semua', 'N5', 'Speaking', 'Skill'];
 
 export default function MateriPage() {
   const [search, setSearch] = useState('');
-  const [activeFilter, setActiveFilter] = useState('Semua');
   const q = search.toLowerCase();
 
-  const filteredMateri = materiData.filter(m => {
-    const matchSearch = m.title.toLowerCase().includes(q) || m.sub.toLowerCase().includes(q) || m.badge.toLowerCase().includes(q);
-    const matchFilter = activeFilter === 'Semua' || m.badge === activeFilter;
-    return matchSearch && matchFilter;
-  });
+  const filtered = materiCategories.filter(m =>
+    m.title.toLowerCase().includes(q) ||
+    m.description.toLowerCase().includes(q) ||
+    m.topics.some(t => t.toLowerCase().includes(q))
+  );
 
   return (
     <div className={styles.container}>
@@ -42,66 +69,61 @@ export default function MateriPage() {
         </header>
 
         <div className={styles['hero-banner']}>
-          <h3>Materi Belajar</h3>
-          <p>Akses semua materi bahasa &amp; kerja Jepang</p>
-          <button className={styles['btn-start']}>Mulai</button>
+          <div className={styles['hero-content']}>
+            <h3>Pilih Jenis Materi</h3>
+            <p>Akses berbagai jenis materi belajar bahasa Jepang &amp; persiapan kerja sesuai kebutuhanmu</p>
+          </div>
+          <div className={styles['hero-stats']}>
+            <div className={styles['hero-stat']}>
+              <span className={styles['hero-stat-value']}>54</span>
+              <span className={styles['hero-stat-label']}>Total Materi</span>
+            </div>
+            <div className={styles['hero-stat']}>
+              <span className={styles['hero-stat-value']}>3</span>
+              <span className={styles['hero-stat-label']}>Kategori</span>
+            </div>
+          </div>
         </div>
 
-        <div className={styles['filter-group']}>
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              className={`${styles['filter-btn']} ${filter === activeFilter ? styles.active : ''}`}
-              onClick={() => setActiveFilter(filter)}
-            >
-              {filter}
-            </button>
-          ))}
-        </div>
+        <div className={styles['category-grid']}>
+          {filtered.map((m) => (
+            <Link key={m.id} href={m.href} style={{ textDecoration: 'none' }}>
+              <div className={styles['category-card']}>
+                {/* Card header with gradient */}
+                <div className={`${styles['card-top']} ${styles[m.gradient]}`}>
+                  <span className={styles['card-icon']}>{m.icon}</span>
+                  <h3 className={styles['card-title']}>{m.title}</h3>
+                  <span className={styles['card-count']}>{m.totalMateri} Materi</span>
+                </div>
 
-        <div className={styles['cards-grid']}>
-          <div className={styles['cards-left']}>
-            {filteredMateri.map((m) => (
-              <div key={m.id} className={styles.card}>
-                <div className={styles['card-header']}>
-                  <div>
-                    <h4>{m.title}</h4>
-                    <p className={styles['sub-text']}>{m.sub}</p>
+                {/* Card body */}
+                <div className={styles['card-body']}>
+                  <p className={styles['card-desc']}>{m.description}</p>
+
+                  <div className={styles['topics-section']}>
+                    <span className={styles['topics-label']}>Topik Materi:</span>
+                    <ul className={styles['topics-list']}>
+                      {m.topics.map((topic) => (
+                        <li key={topic} className={`${styles['topic-item']} ${styles[m.color]}`}>
+                          {topic}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <span className={`${styles.badge} ${styles[m.badgeClass]}`}>{m.badge}</span>
+
+                  <div className={`${styles['btn-explore']} ${styles[`btn-${m.color}`]}`}>
+                    Mulai Belajar →
+                  </div>
                 </div>
-                <div className={styles['progress-section']}>
-                  <div className={styles['progress-labels']}>
-                    <span>Progress</span>
-                    <span>{m.progress}%</span>
-                  </div>
-                  <div className={styles['progress-bar-bg']}>
-                    <div className={`${styles['progress-fill']} ${styles[m.color]}`} style={{ width: `${m.progress}%` }}></div>
-                  </div>
-                </div>
-                <Link href={m.link} style={{textDecoration: 'none'}}>
-                  <button className={styles['btn-continue']}>Lanjutkan</button>
-                </Link>
               </div>
-            ))}
-            {filteredMateri.length === 0 && (
-              <p style={{ color: '#6b7280', textAlign: 'center', padding: '2rem' }}>
-                Tidak ada materi yang cocok dengan pencarian Anda.
-              </p>
-            )}
-          </div>
+            </Link>
+          ))}
 
-          <div className={styles['cards-right']}>
-            <div className={`${styles['card-highlight']} ${styles['orange-bg']}`}>
-              <h4>Program JLPT</h4>
-              <p>Target N3 🚀</p>
-            </div>
-            
-            <div className={`${styles['card-highlight']} ${styles['white-bg']}`}>
-              <h4 className={styles['text-black']}>Total Progress</h4>
-              <p className={styles['text-gray']}>70%</p>
-            </div>
-          </div>
+          {filtered.length === 0 && (
+            <p style={{ color: '#6b7280', textAlign: 'center', padding: '3rem', gridColumn: '1 / -1' }}>
+              Tidak ada materi yang cocok dengan pencarian Anda.
+            </p>
+          )}
         </div>
       </main>
     </div>
